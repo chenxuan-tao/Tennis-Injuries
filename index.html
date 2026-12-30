@@ -15,13 +15,27 @@ svg{overflow:visible;display:block;width:100%;height:auto;max-height:100vh;margi
 .tab:hover .ul,.tab:focus-visible .ul,.tab[aria-pressed=true] .ul{transform:scaleX(1)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 #pk{display:none!important}
+/* phone portrait: one column */
+#mintro,#foot{display:none}
+svg.m{max-height:none}
+.m #mintro{display:inline}.m #intro,.m #footsvg{display:none}
+.m #view text[transform]{font-size:15px}.m #view text:not([transform]){font-size:19px}
+.m #radar text{font-size:12px}.m #v2,.m #v3{font-size:18px}.m #fl,.m #ml{font-size:21px}
+.m~#foot{display:block;padding:8px 5.5% 28px;color:#F4F4F6;opacity:.85;font:11px/1.55 Saira,Inter,Arial,sans-serif}
+#foot p{margin:0 0 6px}#foot a{color:inherit;font-weight:700}
 </style></head><body>
 <svg id="s" viewBox="0 0 1478 832" role="group" aria-label="Tennis injuries at the four Grand Slams">
 <defs><linearGradient id="gf" gradientUnits="userSpaceOnUse" x1="0" y1="278" x2="0" y2="736"><stop offset="0" stop-color="#fff" stop-opacity="0.48"/><stop offset="1" stop-color="#fff" stop-opacity="0.29"/></linearGradient><linearGradient id="gm" gradientUnits="userSpaceOnUse" x1="0" y1="278" x2="0" y2="736"><stop offset="0" stop-color="#fff" stop-opacity="0.18"/><stop offset="1" stop-color="#fff" stop-opacity="0.48"/></linearGradient></defs>
 <g transform="translate(739 400) scale(.92) translate(-739 -400)">
-<text id="subtitle" class="b" x="119" y="94" font-size="21" textLength="520" lengthAdjust="spacing">TENNIS INJURY EPIDEMIOLOGY</text>
-<g transform="translate(111 254) skewX(-12)"><text id="title" class="x" font-size="207" textLength="520" lengthAdjust="spacingAndGlyphs">GAME. SET. HURT.</text></g>
-<g font-size="14.2" letter-spacing=".5">
+<g id="head"><text id="subtitle" class="b" x="119" y="94" font-size="21" textLength="520" lengthAdjust="spacing">TENNIS INJURY EPIDEMIOLOGY</text>
+<g transform="translate(111 254) skewX(-12)"><text id="title" class="x" font-size="207" textLength="520" lengthAdjust="spacingAndGlyphs">GAME. SET. HURT.</text></g></g>
+<g id="mintro" font-size="26" letter-spacing=".5">
+<text x="40" y="318">Every Grand Slam is played on its own court,</text>
+<text x="40" y="354">and every court has its own injury picture.</text>
+<text x="40" y="390">This infographic maps injuries by body region</text>
+<text x="40" y="426">and type in men and women at the four</text>
+<text x="40" y="462">Grand Slam Tournaments.</text></g>
+<g id="intro" font-size="14.2" letter-spacing=".5">
 <text x="119" y="293">Every Grand Slam is played on its own court, and every court has its own</text>
 <text x="119" y="311">injury picture. This infographic maps injuries by body region and type in</text>
 <text x="119" y="330">men and women at the four Grand Slam Tournaments.</text></g>
@@ -51,17 +65,18 @@ svg{overflow:visible;display:block;width:100%;height:auto;max-height:100vh;margi
 <rect x="396" y="385" width="244" height="37" fill="#fff" fill-opacity="0"/>
 <text id="tname" pointer-events="none" class="x" x="396" y="410" font-size="40" textLength="240" lengthAdjust="spacingAndGlyphs">US OPEN</text>
 <rect x="396" y="418" width="244" height="1" opacity=".4"/><rect id="nameul" x="396" y="417.5" width="244" height="2" style="transform-box:fill-box;transform-origin:left"/></g>
-<g class="b" font-size="20"><text x="396" y="463">Location:</text><text x="575" y="463">Time:</text><text x="396" y="533">Surface:</text></g>
-<g font-size="14" letter-spacing=".5"><text id="loc" x="396" y="487"/><text id="time" x="575" y="487"/><text id="surf" x="396" y="556"/><text id="surfn" x="396" y="574" font-size="11.5"/></g>
+<g id="meta"><g class="b" font-size="20"><text x="396" y="463">Location:</text><text x="575" y="463">Time:</text><text x="396" y="533">Surface:</text></g>
+<g font-size="14" letter-spacing=".5"><text id="loc" x="396" y="487"/><text id="time" x="575" y="487"/><text id="surf" x="396" y="556"/><text id="surfn" x="396" y="574" font-size="11.5"/></g></g>
 <g id="tabs"></g>
 
-<g font-size="9.5" opacity=".85">
+<g id="footsvg" font-size="9.5" opacity=".85">
 <text x="119" y="668" id="src"/>
 <text x="119" y="681">Court values rescaled 0–1, surfaces of the injury-study periods. Ace rate: women's singles, 2014–17 (0–8% = 0–1).</text>
 <text x="119" y="694">Visualization © 2026 <a href="https://chenxuan-tao.github.io/" target="_blank" rel="noopener" aria-label="Jenson Tao, portfolio (opens in a new tab)"><tspan id="me" text-decoration="underline">Jenson Tao</tspan></a>. All rights reserved. No reproduction without permission.</text>
 <text x="119" y="707">Not affiliated with any Grand Slam tournament. Student practice only.</text></g>
 </g>
 </svg>
+<div id="foot"><p id="fsrc"></p><p>Court values rescaled 0–1, surfaces of the injury-study periods. Ace rate: women's singles, 2014–17 (0–8% = 0–1).</p><p>Visualization © 2026 <a href="https://chenxuan-tao.github.io/" target="_blank" rel="noopener">Jenson Tao</a>. All rights reserved. No reproduction without permission.</p><p>Not affiliated with any Grand Slam tournament. Student practice only.</p></div>
 <style>
 #pk{position:fixed;left:12px;bottom:12px;font:12px/1.4 Inter,Arial,sans-serif;color:#1b1e2b;z-index:9}
 #pk button{font:inherit;border:0;border-radius:6px;padding:6px 10px;background:#fff;color:inherit;cursor:pointer;box-shadow:0 1px 4px #0004}
@@ -106,7 +121,9 @@ let ti=0,view='Region';
 const cur={region:T[0].region.slice(),type:T[0].type.slice(),radar:T[0].radar.slice()};
 const fmt=v=>v.toFixed(1)+'%';
 function info(l1,l2,v,v2,v3){$('l1').textContent=l1;$('l2').textContent=l2||'';$('v').textContent=v;$('v2').textContent=v2||'';$('v3').textContent=v3||'';
- ['l1','l2'].forEach(k=>{const e=$(k);e.setAttribute('font-size',21);const w=e.getComputedTextLength();if(w>236)e.setAttribute('font-size',21*236/w)})}
+ ['l1','l2'].forEach(k=>{const e=$(k);e.setAttribute('font-size',21);const w=e.getComputedTextLength();if(w>236)e.setAttribute('font-size',21*236/w)})
+ // keep the unit line inside its box (the phone layout sets it larger)
+ const u=$('v2');u.style.fontSize='';const uw=u.getComputedTextLength();if(uw>256)u.style.fontSize=parseFloat(getComputedStyle(u).fontSize)*256/uw+'px'}
 const rank=(arr,i)=>1+arr.filter(x=>x>arr[i]+1e-9).length;
 function def(){const t=T[ti];
  if(view==='Trends'){const n=t.years.length-1;return year(n)}
@@ -213,7 +230,7 @@ function drawRadar(){const g=$('radar');
  mark()}
 let hop=true; // the balls hop once, on first load only
 function chrome(){const t=T[ti];paint();document.body.style.background=document.documentElement.style.background=t.bg;
- $('tname').textContent=t.name;$('loc').textContent=t.loc;$('time').textContent=t.time;$('surf').textContent=t.surf;$('surfn').textContent=t.note;$('src').textContent=t.src;
+ $('tname').textContent=t.name;$('loc').textContent=t.loc;$('time').textContent=t.time;$('surf').textContent=t.surf;$('surfn').textContent=t.note;$('src').textContent=$('fsrc').textContent=t.src;
  $('name').setAttribute('aria-label',t.nice+'. Show next tournament');
 
  const d=$('dots');d.textContent='';
@@ -272,5 +289,18 @@ function panel(){const box=$('pkb');box.textContent='';const H=(tag,a,p,txt)=>{c
  reset.onclick=()=>{Object.assign(C,BASE);T.forEach((t,i)=>Object.assign(t,BASET[i]));try{localStorage.removeItem('gsh-colors')}catch(e){}paint();drawRadar();drawView();panel()}}
 $('pko').onclick=()=>{const b=$('pkb');b.hidden=!b.hidden;$('pko').setAttribute('aria-expanded',!b.hidden);$('pko').textContent=b.hidden?'取色器':'收起';if(!b.hidden)panel()};
 btn($('name'),()=>go((ti+1)%4));
-paint();go(0);
+// phone portrait: the same pieces, restacked into one column
+const narrow=matchMedia('(orientation:portrait) and (max-width:820px)');
+function layout(){const m=narrow.matches,s=$('s');s.classList.toggle('m',m);s.setAttribute('viewBox',m?'0 0 720 2300':'0 0 1478 832');
+ const set=(el,v)=>v?el.setAttribute('transform',v):el.removeAttribute('transform');
+ set($('head').parentNode,m?'':'translate(739 400) scale(.92) translate(-739 -400)');
+ set($('head'),m?'translate(-103.75 -62.5) scale(1.25)':'');
+ ['name','meta','dots'].forEach(id=>set($(id),m?'translate(-633.2 -51) scale(1.7)':''));
+ set($('radar'),m?'translate(-25 302) scale(1.8)':'');
+ set($('tabs'),m?'translate(-754 226) scale(2)':'');
+ set($('court'),m?'translate(-722 1440)':'translate(2 -64)');
+ if(m)$('court').setAttribute('clip-path','url(#mclip)');else $('court').removeAttribute('clip-path')}
+{const c=E('clipPath',{id:'mclip'},$('s').querySelector('defs'));E('rect',{x:722,y:66,width:720,height:900},c)}
+narrow.addEventListener('change',()=>{layout();drawRadar();drawView();def()});
+layout();paint();go(0);
 </script></body></html>
