@@ -15,6 +15,9 @@ svg{overflow:visible;display:block;width:100%;height:auto;max-height:100vh;margi
 .tab:hover .ul,.tab:focus-visible .ul,.tab[aria-pressed=true] .ul{transform:scaleX(1)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 #pk{display:none!important}
+/* no tap flash or focus box on the invisible touch areas */
+svg,svg *{-webkit-tap-highlight-color:transparent}
+.yr{cursor:pointer;outline:none}.yr:focus-visible{stroke:#fff;stroke-opacity:.6}
 /* phone portrait: one column */
 #mintro,#foot{display:none}
 svg.m{max-height:none}
@@ -192,7 +195,7 @@ function drawTrends(g){const t=T[ti],x0=852,x1=1334,y0=690,y1=345,n=t.years.leng
  series.forEach(([key,col])=>line(key,col,2));
  const guide=E('path',{stroke:'#fff','stroke-opacity':.6,d:''},g),tips=E('g',{'pointer-events':'none'},g);
  const show=i=>{tips.textContent='';series.forEach(([key,col],s)=>ball(tips,X(i),Y(t[key][i]),10,(i+s)%3,col,1,col.toUpperCase()==='#FFFFFF'?t.bg:'#fff'))};
- t.years.forEach((yr,i)=>{const step=(x1-x0)/(n-1);const h=E('rect',{x:X(i)-step/2,y:y1-10,width:step,height:y0-y1+20,fill:'#fff','fill-opacity':0,'aria-label':String(yr)},g);
+ t.years.forEach((yr,i)=>{const step=(x1-x0)/(n-1);const h=E('rect',{x:X(i)-step/2,y:y1-10,width:step,height:y0-y1+20,fill:'#fff','fill-opacity':0,class:'yr','aria-label':String(yr)},g);
   h.setAttribute('tabindex','0');const on=()=>{year(i);guide.setAttribute('d',`M${X(i)} ${y1-10}V${y0}`);show(i)},off=()=>{if(pin)pin.on();else{guide.setAttribute('d','');tips.textContent='';def()}};
   const toggle=()=>{if(pin&&pin.key===yr){pin=null;off()}else{pin={key:yr,on};on()}};h.addEventListener('click',toggle);
   h.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}});
@@ -200,7 +203,7 @@ function drawTrends(g){const t=T[ti],x0=852,x1=1334,y0=690,y1=345,n=t.years.leng
   E('text',{transform:`translate(${X(i)-4} 752) rotate(42)`,'font-size':10.5,class:'b'},g,yr)})}
 function drawView(){const g=$('view');g.textContent='';marks=[];pin=null;({Region:drawRegion,Type:drawType,Trends:drawTrends})[view](g)}
 const AXES=['Bounce','Friction','Pace','Rally duration','Ace rate'],ACE=['4.43%','4.79%','4.84%','3.37%'];
-let axis=null;
+let axis=null,held=null; // held = the radar point kept by a click
 function radarInfo(i){const t=T[ti],all=T.map(x=>x.radar[i]),k='No. '+rank(all,ti)+' of 4 Grand Slams';
  if(i===4)return info(AXES[i],t.nice,ACE[ti],"women's singles, 2014–17",k);
  info(AXES[i],t.nice,t.radar[i].toFixed(2),'on a 0–1 scale',k)}
@@ -221,7 +224,7 @@ function drawRadar(){const g=$('radar');
    E('circle',{id:'dot'+i,r:2.5,fill:'#fff'},h);
    const [x,y]=pt(i,1.07);E('text',{id:'lab'+i,x,y:y+(i===0?-1:i===2||i===3?7:3),'font-size':9,class:'b','text-anchor':i===0?'middle':i<3?'start':'end'},h,n);
    const on=()=>{axis=i;mark();radarInfo(i);focus()},off=()=>{axis=null;mark();if(pin)pin.on();else def()};
-   h.addEventListener('pointerenter',on);h.addEventListener('focus',on);h.addEventListener('click',on);h.addEventListener('mousedown',e=>e.preventDefault());
+   h.addEventListener('pointerenter',on);h.addEventListener('focus',on);h.addEventListener('click',()=>{if(held===i){held=null;off()}else{held=i;on()}});h.addEventListener('mousedown',e=>e.preventDefault());
    h.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')off()});h.addEventListener('blur',off)})}
  [['ring','rc','rco'],['shape','rs','rso']].forEach(([id,c,o])=>{$(id).setAttribute('fill',T[ti][c]);$(id).setAttribute('fill-opacity',T[ti][o]/100)});
  $('shape').setAttribute('points',cur.radar.map((v,i)=>pt(i,v).join(',')).join(' '));
@@ -301,6 +304,11 @@ function layout(){const m=narrow.matches,s=$('s');s.classList.toggle('m',m);s.se
  set($('court'),m?'translate(-722 1440)':'translate(2 -64)');
  if(m)$('court').setAttribute('clip-path','url(#mclip)');else $('court').removeAttribute('clip-path')}
 {const c=E('clipPath',{id:'mclip'},$('s').querySelector('defs'));E('rect',{x:722,y:66,width:720,height:900},c)}
+// a click or tap on empty space (or Esc) releases whatever is being held
+function release(){pin=null;held=null;if(axis!=null){axis=null;mark()}document.activeElement?.blur?.();drawView();def()}
+document.addEventListener('click',e=>{if(!e.target.closest('.hit,.yr,.btn,a,#pk'))release()});
+$('s').addEventListener('click',()=>{}); // lets iOS send taps on empty space up to the page
+document.addEventListener('keydown',e=>{if(e.key==='Escape')release()});
 narrow.addEventListener('change',()=>{layout();drawRadar();drawView();def()});
 layout();paint();go(0);
 </script></body></html>
