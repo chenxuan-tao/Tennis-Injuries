@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Game. Set. Hurt.</title>
+<meta name="claude:search" content="An interactive infographic about tennis injuries at the four Grand Slam tournaments. Switch tournament and view body regions as flows, injury types as a butterfly chart, or yearly trends, beside a court-surface radar chart. Styled as a tennis court seen from above.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;overflow-x:hidden;background:#20379D;transition:background .5s}
+svg{overflow:visible;display:block;width:100%;height:auto;max-height:100vh;margin:auto;font-family:Inter,Arial,sans-serif;fill:#F4F4F6;user-select:none}
+.b{font-weight:700}.x{font-weight:800}.btn{cursor:pointer}.btn:focus-visible{outline:2px solid #fff}
+.hit{cursor:pointer;transition:opacity .2s}
+.tab{opacity:.55;transition:opacity .25s}.tab:hover,.tab:focus-visible,.tab[aria-pressed=true]{opacity:1}
+.ul{transform-box:fill-box;transform-origin:left;transform:scaleX(0);transition:transform .4s ease}
+.tab:hover .ul,.tab:focus-visible .ul,.tab[aria-pressed=true] .ul{transform:scaleX(1)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+#pk{display:none!important}
+</style></head><body>
+<svg id="s" viewBox="0 0 1478 832" role="group" aria-label="Tennis injuries at the four Grand Slams">
+<defs><linearGradient id="gf" gradientUnits="userSpaceOnUse" x1="0" y1="278" x2="0" y2="736"><stop offset="0" stop-color="#fff" stop-opacity="0.48"/><stop offset="1" stop-color="#fff" stop-opacity="0.29"/></linearGradient><linearGradient id="gm" gradientUnits="userSpaceOnUse" x1="0" y1="278" x2="0" y2="736"><stop offset="0" stop-color="#fff" stop-opacity="0.18"/><stop offset="1" stop-color="#fff" stop-opacity="0.48"/></linearGradient></defs>
+<g transform="translate(739 400) scale(.92) translate(-739 -400)">
+<g transform="translate(114 254) skewX(-4)"><text class="x" font-size="196" textLength="520" lengthAdjust="spacingAndGlyphs">GAME. SET. HURT.</text></g>
+<g font-size="14.2" letter-spacing=".5">
+<text x="119" y="293">Every Grand Slam is played on its own court, and every court has its own</text>
+<text x="119" y="311">injury picture. This infographic maps injuries by body region and type in</text>
+<text x="119" y="330">men and women at the four Grand Slam Tournaments.</text></g>
+<g transform="translate(2 -64)" id="court">
+<g fill="none" stroke="#fff" class="ln">
+<path d="M738 -900V738H1426V-900" stroke-width="4"/>
+<path d="M810 -900V740M1356 -900V740" stroke-width="2.5"/>
+<path d="M1084 92V277M810 277H1356" stroke-width="2"/>
+</g>
+<polygon points="696,96 3000,96 3000,136 656,136" fill="#0a0f3c" opacity=".22"/>
+<path d="M656 136H3000M696 96L656 136M1081 96L1041 136" stroke="#0a0f3c" stroke-opacity=".5" stroke-width="4" fill="none"/>
+<path class="ln" d="M684 80L696 91H3000M696 80H3000" stroke="#F4F4F6" stroke-width="4" fill="none" stroke-linecap="round"/>
+
+
+<text id="fl" transform="translate(789 283) rotate(90)" class="b" font-size="17">Female</text>
+<text id="ml" transform="translate(1365 283) rotate(90)" class="b" font-size="17">Male</text>
+
+<g id="info" aria-live="polite">
+<text id="l1" class="b" x="947" y="196" font-size="21" text-anchor="middle"/><text id="l2" class="b" x="947" y="221" font-size="21" text-anchor="middle"/>
+<text id="v" class="x" x="1220" y="198" font-size="38" text-anchor="middle"/>
+<text id="v2" x="1220" y="226" font-size="14" text-anchor="middle"/><text id="v3" x="1220" y="247" font-size="14" text-anchor="middle"/></g>
+<g id="view"></g>
+</g>
+<g id="radar"></g>
+<g id="dots"></g>
+<g class="btn" id="name" role="button" tabindex="0">
+<text id="tname" class="x" x="396" y="410" font-size="38" textLength="240" lengthAdjust="spacingAndGlyphs">US OPEN</text>
+<rect x="396" y="418" width="244" height="1" opacity=".4"/><rect id="nameul" x="396" y="417.5" width="244" height="2" style="transform-box:fill-box;transform-origin:left"/></g>
+<g class="b" font-size="20"><text x="396" y="463">Location:</text><text x="575" y="463">Time:</text><text x="396" y="533">Surface:</text></g>
+<g font-size="14" letter-spacing=".5"><text id="loc" x="396" y="487"/><text id="time" x="575" y="487"/><text id="surf" x="396" y="556"/><text id="surfn" x="396" y="574" font-size="11.5"/></g>
+<g id="tabs"></g>
+
+<g font-size="9.5" opacity=".85">
+<text x="119" y="668" id="src"/>
+<text x="119" y="681">Court values rescaled 0–1, surfaces of the injury-study periods. Ace rate: women's singles, 2014–17 (0–8% = 0–1).</text>
+<text x="119" y="694">Data Visualization Project by Jenson Tao. Not affiliated with any Grand Slam tournament. Student practice only.</text></g>
+</g>
+</svg>
+<style>
+#pk{position:fixed;left:12px;bottom:12px;font:12px/1.4 Inter,Arial,sans-serif;color:#1b1e2b;z-index:9}
+#pk button{font:inherit;border:0;border-radius:6px;padding:6px 10px;background:#fff;color:inherit;cursor:pointer;box-shadow:0 1px 4px #0004}
+#pkb{background:#fff;border-radius:10px;padding:12px;margin-bottom:8px;width:238px;max-height:calc(100vh - 80px);overflow:auto;box-shadow:0 4px 20px #0005}
+#pkb[hidden]{display:none}
+#pkb h4{margin:8px 0 4px;font-size:12px}#pkb h4:first-child{margin-top:0}
+#pkb label{display:flex;align-items:center;gap:6px;margin:4px 0}#pkb label span{flex:1}
+#pkb input[type=color]{width:30px;height:24px;border:0;padding:0;background:none}
+#pkb input[type=text]{width:70px;font:12px monospace;border:1px solid #ccd;border-radius:4px;padding:3px}
+#pkb input[type=range]{width:100px}#pkb output{width:30px;text-align:right}
+#pkb button{box-shadow:none;background:#eef0f6;margin:8px 4px 0 0}
+#pkt{width:100%;box-sizing:border-box;height:90px;font:11px monospace;margin-top:8px}
+</style>
+<div id="pk" lang="zh"><div id="pkb" hidden></div><button id="pko" aria-expanded="false">取色器</button></div>
+<script>
+const R=['Head & Neck','Shoulder / Upper Arm','Elbow / Forearm','Wrist / Hand','Sternum / Ribs','Abdomen','Lower Back / Pelvis','Hip / Groin','Thigh','Knee','Lower Leg','Ankle','Foot / Toe'];
+const TY=['Strain & Tendinopathy','Sprain & Joint Injury','Fracture & Bone Injury','Other'];
+const yrs=(a,n)=>Array.from({length:n},(_,i)=>a+i);
+const wm=[3,14,6,8,3,6,13,10,7,12,4,8,6].map(p=>p*3.56), wf=[3,10,6,12,4,4,12,7,8,13,3,8,10].map(p=>p*3.2);
+const T=[
+{name:'US OPEN',nice:'US Open',bg:'#20379D',loc:'New York, US',time:'Aug–Sep',surf:'Acrylic Hard Court, DecoTurf*',note:'*(Replaced by Laykold in 2020)',
+ radar:[.67,.60,.60,.70,.55],src:'Injury data: Sell et al., Br J Sports Med 2014 (1994–2009).',
+ rm:[9,105,53,97,29,33,33,48,50,96,16,65,62],rf:[7,65,33,95,22,13,25,24,24,70,14,52,62],tm:[605,29,12,40],tf:[423,28,13,69],
+ years:yrs(1994,16),unit:'injuries per 1,000 match exposures',ym:[52,47,45,62,42,49,46,76,61,49,62,64,57,68,59,50],yf:[43,8,26,25,18,23,50,56,43,29,39,37,68,71,50,64]},
+{name:'WIMBLEDON',nice:'Wimbledon',bg:'#499C4B',loc:'London, UK',time:'Jun–Jul',surf:'Grass',note:'',
+ radar:[.43,.40,.90,.54,.60],src:'Injury data: McCurdie et al., Br J Sports Med 2017 (2003–2012). Case counts estimated from rates.',
+ rm:wm,rf:wf,tm:[283,61,null,12],tf:[221,66,null,33],
+ years:yrs(2003,10),unit:'injuries per 1,000 sets',ym:[24,19.8,15.2,16,13.2,20.6,20.6,19.6,11.3,15.7],yf:[26.2,20,13.1,16.9,18,28.3,33.1,26.2,22.8,29]},
+{name:'AUS OPEN',nice:'Australian Open',bg:'#3D9BD1',loc:'Melbourne, AU',time:'Jan',surf:'Acrylic Hard Court, Plexicushion*',note:'*(Replaced by GreenSet in 2020)',
+ radar:[.67,.60,.80,.70,.61],src:'Injury data: Gescheit et al., Br J Sports Med 2017 (2011–2016).',
+ rm:[1.1,2.6,2.3,1.7,.7,1.7,2.4,1.8,2.3,3.5,.9,2.3,1.2],rf:[1.9,5,1.9,3.1,1.7,2.2,3.1,2.2,2.4,3.1,1,2.9,3.2],tm:[13.7,9.9,.6,.6],tf:[15.2,15.3,1.7,1.5],
+ years:yrs(2011,6),unit:'injuries per 10,000 game exposures',ym:[35,25,21,21,19,27],yf:[32,40,28,31,28,34]},
+{name:'FRENCH OPEN',nice:'French Open',bg:'#B85A3D',loc:'Paris, France',time:'May–Jun',surf:'Red Clay',note:'',
+ radar:[.77,.80,.20,.89,.42],src:'Injury data: Montalvan et al., Orthop J Sports Med 2024 (2011–2022).',
+ rm:[14,46,25,30,12,23,42,34,51,36,7,22,16],rf:[7,47,27,42,18,23,40,18,41,42,11,37,39],tm:[221,91,11,35],tf:[230,112,11,39],
+ years:yrs(2011,12),unit:'injured players',ym:[20,27,35,29,21,32,34,27,28,22,24,30],yf:[28,32,27,30,45,37,30,26,31,20,21,31]}];
+const sum=a=>a.reduce((x,y)=>x+(y||0),0);
+T.forEach(t=>{const r=sum(t.rm)+sum(t.rf),y=sum(t.tm)+sum(t.tf);t.region=[...t.rf,...t.rm].map(v=>v/r*100);t.type=[...t.tf,...t.tm].map(v=>v==null?.1:v/y*100);t.nr=[...t.tf,...t.tm].map(v=>v==null)});
+const $=i=>document.getElementById(i), NS='http://www.w3.org/2000/svg';
+function E(tag,a,p,txt){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;if(p)p.appendChild(e);return e}
+let ti=0,view='Region';
+const cur={region:T[0].region.slice(),type:T[0].type.slice(),radar:T[0].radar.slice()};
+const fmt=v=>v.toFixed(1)+'%';
+function info(l1,l2,v,v2,v3){$('l1').textContent=l1;$('l2').textContent=l2||'';$('v').textContent=v;$('v2').textContent=v2||'';$('v3').textContent=v3||'';
+ ['l1','l2'].forEach(k=>{const e=$(k);e.setAttribute('font-size',21);const w=e.getComputedTextLength();if(w>236)e.setAttribute('font-size',21*236/w)})}
+const rank=(arr,i)=>1+arr.filter(x=>x>arr[i]+1e-9).length;
+function def(){const t=T[ti];
+ if(view==='Trends'){const n=t.years.length-1;return year(n)}
+ const n=view==='Region'?13:4,d=view==='Region'?t.region:t.type,names=view==='Region'?R:TY;
+ const both=names.map((_,i)=>d[i]+d[i+n]),i=both.indexOf(Math.max(...both));
+ info(names[i],'Men + Women',fmt(both[i]),'of all injuries','No. 1 of '+n)}
+function pick(i,sex){const t=T[ti],n=view==='Region'?13:4,d=view==='Region'?t.region:t.type,name=(view==='Region'?R:TY)[i];
+ if(sex==null){const both=Array.from({length:n},(_,k)=>d[k]+d[k+n]);return info(name,'Men + Women',fmt(both[i]),'of all injuries','No. '+rank(both,i)+' of '+n)}
+ const arr=d.slice(sex*n,sex*n+n),who=sex?'Men':'Women';
+ if(view==='Type'&&t.nr[sex*n+i])return info(name,who,'NR','not reported in this study','');
+ info(name,who,fmt(arr[i]),'of all injuries','No. '+rank(arr,i)+' of '+n+' in '+who.toLowerCase())}
+function year(k){const t=T[ti];info(t.nice+' '+t.years[k],'Women / Men',t.yf[k]+' / '+t.ym[k],t.unit,'')}
+let marks=[];
+function side(s){[['fl',0],['ml',1]].forEach(([id,k])=>{$(id).style.opacity=s==null||s===k?1:.25;$(id).style.textDecoration=s===k?'underline':'none'})}
+function focus(f,s){marks.forEach(m=>m.el.style.opacity=!f||f(m)?1:m.label?.3:.12);side(s)}
+function hook(el,m,show){marks.push(Object.assign({el},m));el.classList.add('hit');el.setAttribute('tabindex','0');
+ const on=()=>{show();focus(x=>(m.i==null||x.i===m.i)&&(m.s==null||x.s==null||x.s===m.s),m.s)},off=()=>{focus();def()};
+ el.addEventListener('pointerenter',on);el.addEventListener('focus',on);el.addEventListener('click',on);el.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')off()});el.addEventListener('blur',off)}
+const ORDER=[12,11,10,9,8,7,6,5,4,3,2,1,0];
+const SHORT=R;
+function drawRegion(g){const d=cur.region,x0=811.25,w=543.5,top=278,bot=736,g2=6,K=(w-12*g2)/100,g1=12*g2/25;
+ let tx=x0,tops=[],bx=x0,bots=[],lab=[];
+ [0,1].forEach(s=>ORDER.forEach(i=>{const j=i+s*13;tops[j]=tx;tx+=d[j]*K+g1}));
+ ORDER.forEach(i=>{const a=bx;[0,1].forEach(s=>{const j=i+s*13;bots[j]=bx;bx+=d[j]*K});lab[i]=(a+bx)/2;bx+=g2});
+ const my=(top+bot)/2;
+ [0,1].forEach(s=>ORDER.forEach(i=>{const j=i+s*13,wd=d[j]*K,a=tops[j],b=bots[j];
+  const p=E('path',{d:`M${a} ${top}C${a} ${my} ${b} ${my} ${b} ${bot}H${b+wd}C${b+wd} ${my} ${a+wd} ${my} ${a+wd} ${top}Z`,fill:s?'url(#gm)':'url(#gf)',stroke:'#fff','stroke-width':.6,'stroke-opacity':.8,'aria-label':(s?'Men, ':'Women, ')+R[i]},g);
+  hook(p,{i,s},()=>pick(i,s))}));
+ ORDER.forEach(i=>{const t=E('text',{transform:`translate(${lab[i]-4} 752) rotate(42)`,'font-size':10.5,class:'b'},g,SHORT[i]);hook(t,{i,label:true},()=>pick(i))})}
+function drawType(g){const d=cur.type,max=Math.max(...T[ti].type),sc=190/max,c=1083;
+ TY.forEach((n,i)=>{const y=322+i*105;const t=E('text',{x:c,y:y-12,'text-anchor':'middle','font-size':16,class:'b'},g,n);hook(t,{i,label:true},()=>pick(i));
+  [0,1].forEach(s=>{const v=d[i+s*4],w=Math.max(v*sc,2),x=s?c+2:c-2-w;
+   const r=E('rect',{x,y,width:w,height:46,rx:3,fill:s?T[ti].male:T[ti].cf,'fill-opacity':(s?T[ti].cmo:T[ti].cfo)/100,stroke:'#fff','stroke-width':.8,'aria-label':(s?'Men, ':'Women, ')+n},g);hook(r,{i,s},()=>pick(i,s));})})}
+function drawTrends(g){const t=T[ti],x0=852,x1=1334,y0=690,y1=345,n=t.years.length,mx=Math.ceil(Math.max(...t.ym,...t.yf)/10)*10,X=i=>x0+i*(x1-x0)/(n-1),Y=v=>y0-v/mx*(y0-y1);
+ [0,.5,1].forEach(f=>{E('path',{d:`M${x0} ${Y(mx*f)}H${x1}`,stroke:'#fff','stroke-opacity':.25},g)});
+ const series=[['yf',T[ti].cf],['ym',T[ti].male]],line=(key,col,w)=>E('polyline',{points:t[key].map((v,i)=>X(i)+','+Y(v)).join(' '),fill:'none',stroke:col,'stroke-width':w,'stroke-linejoin':'round','stroke-linecap':'round'},g);
+ series.forEach(([key,col])=>line(key,col,2));
+ series.forEach(([key,col])=>t[key].forEach((v,i)=>E('circle',{cx:X(i),cy:Y(v),r:3,fill:col,stroke:'#fff','stroke-width':1,'data-i':i},g)));
+ const guide=E('path',{stroke:'#fff','stroke-opacity':.6,d:''},g);
+ t.years.forEach((yr,i)=>{const step=(x1-x0)/(n-1);const h=E('rect',{x:X(i)-step/2,y:y1-10,width:step,height:y0-y1+20,fill:'#fff','fill-opacity':0,'aria-label':String(yr)},g);
+  h.setAttribute('tabindex','0');const on=()=>{year(i);guide.setAttribute('d',`M${X(i)} ${y1-10}V${y0}`);g.querySelectorAll('circle').forEach(c=>c.setAttribute('r',+c.dataset.i===i?4.5:3))},off=()=>{guide.setAttribute('d','');g.querySelectorAll('circle').forEach(c=>c.setAttribute('r',3));def()};
+  h.addEventListener('pointerenter',on);h.addEventListener('focus',on);h.addEventListener('pointerleave',off);h.addEventListener('blur',off);
+  if(n<9||i%2===0)E('text',{x:X(i),y:756,'text-anchor':'middle','font-size':11},g,yr)})}
+function drawView(){const g=$('view');g.textContent='';marks=[];({Region:drawRegion,Type:drawType,Trends:drawTrends})[view](g)}
+const AXES=['Bounce','Friction','Pace','Rally duration','Ace rate'],ACE=['4.43%','4.79%','4.84%','3.37%'];
+let axis=null;
+function radarInfo(i){const t=T[ti],all=T.map(x=>x.radar[i]),k='No. '+rank(all,ti)+' of 4 Grand Slams';
+ if(i===4)return info(AXES[i],t.nice,ACE[ti],"women's singles, 2014–17",k);
+ info(AXES[i],t.nice,t.radar[i].toFixed(2),'on a 0–1 scale',k)}
+const cx=228,cy=492,RR=113,ang=i=>(-90+72*i)*Math.PI/180,pt=(i,v,d=0)=>[cx+Math.cos(ang(i)+d)*RR*v,cy+Math.sin(ang(i)+d)*RR*v];
+function mark(){AXES.forEach((_,i)=>{const on=i===axis;$('spoke'+i).setAttribute('stroke-opacity',on?1:.5);$('spoke'+i).setAttribute('stroke-width',on?2:1);
+ $('dot'+i).setAttribute('r',on?5:2.5);$('lab'+i).style.opacity=axis==null||on?1:.45})}
+function drawRadar(){const g=$('radar');
+ if(!g.firstChild){
+  E('circle',{id:'ring',cx,cy,r:RR,stroke:'#fff','stroke-width':1.5},g);
+  AXES.forEach((_,i)=>{const [x,y]=pt(i,1);E('path',{id:'spoke'+i,d:`M${cx} ${cy}L${x} ${y}`,stroke:'#fff'},g)});
+  E('polygon',{id:'shape',stroke:'#fff','stroke-width':1.5},g);
+  AXES.forEach((n,i)=>{const h=E('g',{class:'hit',tabindex:0,role:'img'},g),a=pt(i,1.2,-Math.PI/5),b=pt(i,1.2,Math.PI/5);
+   E('path',{d:`M${cx} ${cy}L${a}A${RR*1.2} ${RR*1.2} 0 0 1 ${b}Z`,fill:'#fff','fill-opacity':0},h);
+   E('circle',{id:'dot'+i,fill:'#fff'},h);
+   const [x,y]=pt(i,1.07);E('text',{id:'lab'+i,x,y:y+(i===0?-1:i===2||i===3?7:3),'font-size':9,class:'b','text-anchor':i===0?'middle':i<3?'start':'end'},h,n);
+   const on=()=>{axis=i;mark();radarInfo(i);focus()},off=()=>{axis=null;mark();def()};
+   h.addEventListener('pointerenter',on);h.addEventListener('focus',on);h.addEventListener('click',on);h.addEventListener('mousedown',e=>e.preventDefault());
+   h.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')off()});h.addEventListener('blur',off)})}
+ [['ring','rc','rco'],['shape','rs','rso']].forEach(([id,c,o])=>{$(id).setAttribute('fill',T[ti][c]);$(id).setAttribute('fill-opacity',T[ti][o]/100)});
+ $('shape').setAttribute('points',cur.radar.map((v,i)=>pt(i,v).join(',')).join(' '));
+ cur.radar.forEach((v,i)=>{const [x,y]=pt(i,v);$('dot'+i).setAttribute('cx',x);$('dot'+i).setAttribute('cy',y);
+  $('dot'+i).parentNode.setAttribute('aria-label',AXES[i]+', '+(i===4?ACE[ti]:T[ti].radar[i].toFixed(2)))});
+ mark()}
+function chrome(){const t=T[ti];paint();document.body.style.background=document.documentElement.style.background=t.bg;
+ $('tname').textContent=t.name;$('loc').textContent=t.loc;$('time').textContent=t.time;$('surf').textContent=t.surf;$('surfn').textContent=t.note;$('src').textContent=t.src;
+ $('name').setAttribute('aria-label',t.nice+'. Show next tournament');
+ const d=$('dots');d.textContent='';T.forEach((x,i)=>{const c=E('circle',{cx:552+i*27,cy:365,r:6.5,fill:'#fff','fill-opacity':i===ti?1:.35,class:'btn',tabindex:0,role:'button','aria-label':x.nice},d);btn(c,()=>go(i))});
+ [...$('tabs').children].forEach(g=>g.setAttribute('aria-pressed',g.dataset.v===view))}
+[['Region',397,77],['Type',498,57],['Trends',576,78]].forEach(([n,x,w])=>{const g=E('g',{class:'btn tab',role:'button',tabindex:0,'data-v':n},$('tabs'));
+ E('rect',{x:x-5,y:597,width:w+10,height:32,fill:'#fff','fill-opacity':0},g);E('text',{x,y:619,'font-size':20,class:'b'},g,n+'.');
+ E('rect',{x,y:625,width:w,height:1,opacity:.4},g);E('rect',{x,y:624.5,width:w,height:2,class:'ul'},g);
+ btn(g,()=>{view=n;chrome();drawView();def()})});
+const drawLine=()=>{if(!matchMedia('(prefers-reduced-motion:reduce)').matches)$('nameul').animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:400,easing:'ease'})};
+$('name').addEventListener('pointerenter',drawLine);
+function btn(el,fn){el.addEventListener('mousedown',e=>e.preventDefault());el.addEventListener('click',fn);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn()}})}
+let raf;
+function go(i){ti=i;const from={region:cur.region.slice(),type:cur.type.slice(),radar:cur.radar.slice()},t=T[i],t0=performance.now();chrome();drawLine();if(!$('pkb').hidden)panel();cancelAnimationFrame(raf);
+ const dur=matchMedia('(prefers-reduced-motion:reduce)').matches?0:600;
+ (function step(now){const p=dur?Math.min(1,Math.max(0,(now-t0)/dur)):1,e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+  for(const k in cur)cur[k]=from[k].map((v,j)=>v+(t[k][j]-v)*e);drawRadar();if(view!=='Trends'||p===1||p===0)drawView();if(p<1)raf=requestAnimationFrame(step);else def()})(t0)}
+
+const mix=(a,b,p)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.substr(i,2),16)*p+parseInt(b.substr(i,2),16)*(1-p)).toString(16).padStart(2,'0')).join('').toUpperCase();
+const BASE={line:'#FFFFFF',text:'#F4F4F6'};
+let C=Object.assign({},BASE);
+const BASET=[{cf:'#6B97FF',ff:'#6B97FF',fm:'#E8CF4F',male:'#E8CF4F',rs:'#E8CF4F',rso:50,rc:'#FFFFFF',rco:16,cfo:65,cmo:65,ft:75,fb:0,mt:0,mb:75},{cf:'#79E552',ff:'#79E552',fm:'#C178E3',male:'#C178E3',rs:'#C178E3',rso:50,rc:'#FFFFFF',rco:16,cfo:65,cmo:65,ft:75,fb:0,mt:0,mb:75},{cf:'#85F1FF',ff:'#85F1FF',fm:'#FFFFFF',male:'#FFFFFF',rs:'#85F1FF',rso:50,rc:'#FFFFFF',rco:16,cfo:65,cmo:65,ft:75,fb:0,mt:0,mb:75},{cf:'#F49676',ff:'#F49676',fm:'#5BC8A7',male:'#5BC8A7',rs:'#5BC8A7',rso:50,rc:'#FFFFFF',rco:16,cfo:66,cmo:64,ft:100,fb:29,mt:26,mb:76}].map((c,i)=>Object.assign({bg:T[i].bg},c));
+T.forEach((t,i)=>Object.assign(t,BASET[i]));
+function save(){try{localStorage.setItem('gsh-colors',JSON.stringify({C,T:T.map(t=>Object.fromEntries(Object.keys(BASET[0]).map(k=>[k,t[k]])))}))}catch(e){}}
+function paint(){
+ [['gf',T[ti].ff,T[ti].ft,T[ti].fb],['gm',T[ti].fm,T[ti].mt,T[ti].mb]].forEach(([id,col,a,b])=>[...$(id).children].forEach((st,k)=>{st.setAttribute('stop-color',col);st.setAttribute('stop-opacity',(k?b:a)/100)}));
+ document.querySelectorAll('.ln').forEach(e=>e.style.stroke=C.line);$('s').style.fill=C.text;
+ document.body.style.background=document.documentElement.style.background=T[ti].bg}
+const ROWS=[['背景',[['bg','颜色',1]]],['蝴蝶/折线',[['cf','女',1],['cfo','条形不透明度 · 女',1],['male','男',1],['cmo','条形不透明度 · 男',1]]],
+ ['雷达图',[['rs','数据形状',1],['rso','形状不透明度',1],['rc','圆底',1],['rco','圆底不透明度',1]]],
+ ['流线图 · 女',[['ff','颜色',1],['ft','顶部不透明度',1],['fb','底部不透明度',1]]],['流线图 · 男',[['fm','颜色',1],['mt','顶部不透明度',1],['mb','底部不透明度',1]]],
+ ['整体（四赛事共用）',[['line','球场线和网'],['text','文字']]]];
+function panel(){const box=$('pkb');box.textContent='';const H=(tag,a,p,txt)=>{const e=document.createElement(tag);Object.assign(e,a);if(txt!=null)e.textContent=txt;p.appendChild(e);return e};
+ ROWS.forEach(([head,rows],r)=>{if(!r)H('h4',{},box,'正在编辑：'+T[ti].nice);H('h4',{},box,head);
+  rows.forEach(([k,name,per])=>{const o=per?T[ti]:C,l=H('label',{},box);H('span',{},l,name);
+   const set=v=>{o[k]=v;paint();save();drawRadar();if(view!=='Region')drawView()};
+   if(typeof o[k]==='number'){const out={},s=H('input',{type:'range',min:0,max:100,value:o[k]},l);const n=H('output',{},l,o[k]);s.oninput=()=>{n.textContent=s.value;set(+s.value)}}
+   else{const c=H('input',{type:'color',value:o[k].toLowerCase(),ariaLabel:head+' '+name},l),x=H('input',{type:'text',value:o[k].toUpperCase(),maxLength:7,ariaLabel:head+' '+name+' 色号'},l);
+    c.oninput=()=>{x.value=c.value.toUpperCase();set(x.value)};
+    x.oninput=()=>{const m=x.value.trim().match(/^#?([0-9a-f]{6})$/i);if(m){const v='#'+m[1].toUpperCase();c.value=v.toLowerCase();set(v)}}}})});
+ const copy=H('button',{},box,'复制全部色号'),reset=H('button',{},box,'恢复默认'),out=H('textarea',{id:'pkt',readOnly:true,hidden:true,ariaLabel:'色号汇总'},box);
+ copy.onclick=()=>{out.value=T.map(t=>t.nice+': 背景 '+t.bg+'，图表女 '+t.cf+'，图表男 '+t.male+'，条形不透明度 女'+t.cfo+'% 男'+t.cmo+'%，雷达形状 '+t.rs+' '+t.rso+'%，圆底 '+t.rc+' '+t.rco+'%，流线女 '+t.ff+' '+t.ft+'%→'+t.fb+'%，流线男 '+t.fm+' '+t.mt+'%→'+t.mb+'%').join('\n')+'\n线 '+C.line+'，文字 '+C.text;
+  out.hidden=false;out.select();try{navigator.clipboard.writeText(out.value).then(()=>copy.textContent='已复制',()=>{})}catch(e){}};
+ reset.onclick=()=>{Object.assign(C,BASE);T.forEach((t,i)=>Object.assign(t,BASET[i]));try{localStorage.removeItem('gsh-colors')}catch(e){}paint();drawRadar();drawView();panel()}}
+$('pko').onclick=()=>{const b=$('pkb');b.hidden=!b.hidden;$('pko').setAttribute('aria-expanded',!b.hidden);$('pko').textContent=b.hidden?'取色器':'收起';if(!b.hidden)panel()};
+btn($('name'),()=>go((ti+1)%4));
+paint();go(0);
+</script></body></html>
