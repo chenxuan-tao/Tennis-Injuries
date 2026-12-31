@@ -359,7 +359,10 @@ let homeLayout,homeShow;
 const hov=(el,fn)=>['pointerenter','focus','click'].forEach(ev=>el.addEventListener(ev,fn));
 const names=['AUSTRALIAN OPEN','FRENCH OPEN','WIMBLEDON','US OPEN'].map((n,k)=>{const y=410+k*43,g=E('g',{class:'n',tabindex:0,role:'link'},hnames);
  E('rect',{x:396,y:y-34,width:244,height:42,fill:'#fff','fill-opacity':0},g);
- E('text',{x:396,y,'font-size':40,textLength:240,lengthAdjust:'spacingAndGlyphs',class:'x'},g,n);E('rect',{x:396,y:y+8,width:244,height:1,opacity:.4},g);const line=E('rect',{x:396,y:y+7.5,width:244,height:2},g);line.style.cssText='transform-box:fill-box;transform-origin:left';
+ const nm=E('text',{x:396,y,'font-size':40,textLength:240,lengthAdjust:'spacingAndGlyphs',class:'x'},g,n);
+ /* justify by the visible letters, not the glyph boxes: both edges meet the underline */
+ document.fonts.ready.then(()=>{const c=document.createElement('canvas').getContext('2d'),st=getComputedStyle(nm);c.font=st.fontWeight+' 40px '+st.fontFamily;
+  const m=c.measureText(n),q=244/(m.actualBoundingBoxLeft+m.actualBoundingBoxRight);nm.setAttribute('textLength',m.width*q);nm.setAttribute('x',396+m.actualBoundingBoxLeft*q)});E('rect',{x:396,y:y+8,width:244,height:1,opacity:.4},g);const line=E('rect',{x:396,y:y+7.5,width:244,height:2},g);line.style.cssText='transform-box:fill-box;transform-origin:left';
  const draw=()=>{if(!matchMedia('(prefers-reduced-motion:reduce)').matches)line.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:400,easing:'ease'})};g.addEventListener('pointerenter',draw);g.addEventListener('focus',draw);
  const on=()=>{g.style.fill=col[k];homeBall(k)},off=()=>{g.style.fill='';homeBall(null)};
  g.addEventListener('pointerenter',on);g.addEventListener('focus',on);g.addEventListener('pointerleave',off);g.addEventListener('blur',off);
